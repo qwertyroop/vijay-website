@@ -91,7 +91,8 @@
   }
 
   html {
-    @apply font-sans antialiased;
+    font-family: InterVariable, Inter, ui-sans-serif, system-ui, sans-serif;
+    @apply antialiased;
     font-feature-settings: "liga" 1, "calt" 1;
     font-optical-sizing: auto;
   }
@@ -109,11 +110,52 @@
 }
 
 @layer utilities {
+  .landing-panel {
+    color: #ffffff;
+    font-family: InterVariable, Inter, ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "liga" 1, "calt" 1;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .landing-panel h1,
+  .landing-panel h2,
+  .landing-panel p,
+  .landing-panel a,
+  .landing-panel button,
+  .landing-panel input {
+    font-family: inherit;
+  }
+
+  .landing-panel .seva-form,
+  .landing-panel .formkit-form {
+    color: #ffffff;
+    background: transparent !important;
+  }
+
+  .landing-panel .formkit-form input,
+  .landing-panel .formkit-form .formkit-input {
+    color: #ffffff !important;
+    background-color: #1a1a1a !important;
+  }
+
+  .landing-panel .formkit-form .formkit-fields {
+    display: flex !important;
+    width: 100%;
+  }
+
+  .landing-panel .formkit-alert-success {
+    color: rgb(255 255 255 / 0.8) !important;
+  }
+
   .landing-control {
     @apply bg-secondary text-white shadow-none outline-none;
-    @apply transition-[background-color,transform,box-shadow] duration-200 ease-out-quart;
     @apply hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50;
     @apply active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60;
+    transition-property: background-color, transform, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-out-quart);
   }
 
   .landing-input {
@@ -122,14 +164,16 @@
     @apply dark:bg-secondary;
   }
 
-  .animate-enter {
+  .landing-fade-up {
     opacity: 0;
-    animation: enter 680ms var(--ease-out-expo) forwards;
+    animation: landing-fade-up 680ms var(--ease-out-expo) forwards;
+    animation-fill-mode: forwards;
   }
 
-  .animate-video-enter {
+  .landing-fade-in {
     opacity: 0;
-    animation: video-enter 720ms var(--ease-out-expo) 200ms forwards;
+    animation: landing-fade-in 720ms var(--ease-out-expo) 200ms forwards;
+    animation-fill-mode: forwards;
   }
 
   .animate-shake {
@@ -139,9 +183,13 @@
   .headline-letter-gap {
     margin-right: 0.04em;
   }
+
+  .formkit-powered-by-convertkit-container {
+    display: none !important;
+  }
 }
 
-@keyframes enter {
+@keyframes landing-fade-up {
   from {
     opacity: 0;
     transform: translateY(14px);
@@ -153,7 +201,7 @@
   }
 }
 
-@keyframes video-enter {
+@keyframes landing-fade-in {
   from {
     opacity: 0;
     transform: translateX(12px);
@@ -191,8 +239,8 @@
     transition-duration: 0.01ms !important;
   }
 
-  .animate-enter,
-  .animate-video-enter {
+  .landing-fade-up,
+  .landing-fade-in {
     opacity: 1 !important;
     transform: none !important;
   }

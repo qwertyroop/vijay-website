@@ -9,7 +9,7 @@ type AnimateInProps = {
 export function AnimateIn({ children, delay = 0, className }: AnimateInProps) {
   return (
     <div
-      className={cn("animate-enter", className)}
+      className={cn("landing-fade-up", className)}
       style={{ animationDelay: `${delay}ms` }}
     >
       {children}

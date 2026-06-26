@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 
-const KIT_FORM_ACTION =
-  "https://app.kit.com/forms/9608940/subscriptions";
+import { KIT_FORM_ACTION } from "@/lib/kit";
 
 export async function POST(request: Request) {
   try {

@@ -10,10 +10,14 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import {
+  KIT_FORM_ACTION,
+  KIT_FORM_ID,
+  KIT_FORM_OPTIONS,
+  KIT_FORM_UID,
+  KIT_SUCCESS_MESSAGE,
+} from "@/lib/kit";
 import { cn } from "@/lib/utils";
-
-const SUCCESS_MESSAGE =
-  "You're in. Check your inbox to confirm your email and join the journey.";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -43,6 +47,7 @@ export function NewsletterForm() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
         body: JSON.stringify({ email_address: trimmed }),
       });
@@ -62,7 +67,7 @@ export function NewsletterForm() {
 
   return (
     <section
-      className="flex w-full flex-col items-start gap-3.5"
+      className="landing-newsletter flex w-full flex-col items-start gap-3.5 text-white"
       aria-labelledby="newsletter-title"
     >
       <p className="max-w-prose text-sm font-light leading-relaxed text-white/90 sm:text-base">
@@ -78,17 +83,42 @@ export function NewsletterForm() {
       </h2>
 
       {success ? (
-        <p className="text-sm font-light text-white/80" role="status">
-          {SUCCESS_MESSAGE}
+        <p
+          className="formkit-alert formkit-alert-success text-sm font-light text-white/80"
+          role="status"
+        >
+          {KIT_SUCCESS_MESSAGE}
         </p>
       ) : (
-        <form className="w-full max-w-sm" onSubmit={handleSubmit} noValidate>
+        <form
+          className="seva-form formkit-form w-full max-w-sm"
+          action={KIT_FORM_ACTION}
+          method="post"
+          data-sv-form={KIT_FORM_ID}
+          data-uid={KIT_FORM_UID}
+          data-format="inline"
+          data-version="5"
+          data-options={JSON.stringify(KIT_FORM_OPTIONS)}
+          onSubmit={handleSubmit}
+          noValidate
+        >
+          <ul
+            className="formkit-alert formkit-alert-error sr-only"
+            data-element="errors"
+            data-group="alert"
+            aria-live="polite"
+          />
+
           <FieldGroup className="gap-3">
             <Field data-invalid={invalid ? "true" : undefined}>
               <FieldLabel htmlFor="newsletter-email" className="sr-only">
                 Email address
               </FieldLabel>
-              <div className="flex flex-col gap-2 sm:flex-row">
+              <div
+                className="newsletter-fields formkit-fields flex flex-col gap-2 sm:flex-row"
+                data-element="fields"
+                data-stacked="false"
+              >
                 <Input
                   id="newsletter-email"
                   type="email"
@@ -108,7 +138,7 @@ export function NewsletterForm() {
                   required
                   disabled={submitting}
                   className={cn(
-                    "landing-input flex-1",
+                    "formkit-input landing-input flex-1",
                     invalid && "animate-shake border-destructive/50"
                   )}
                 />
@@ -116,9 +146,12 @@ export function NewsletterForm() {
                   type="submit"
                   variant="secondary"
                   disabled={submitting}
-                  className="landing-control h-11 shrink-0 px-5 font-normal! hover:scale-[1.02]"
+                  data-element="submit"
+                  className="formkit-submit landing-control h-11 shrink-0 px-5 font-normal! hover:scale-[1.02]"
                 >
-                  {submitting ? "Signing up…" : "Sign up"}
+                  <span className="submit-label">
+                    {submitting ? "Signing up…" : "Sign up"}
+                  </span>
                 </Button>
               </div>
             </Field>

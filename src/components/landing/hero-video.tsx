@@ -53,14 +53,14 @@ export function HeroVideo() {
 
   return (
     <aside
-      className="relative h-dvh w-[40%] shrink-0 overflow-hidden bg-background animate-video-enter max-lg:h-[34vh] max-lg:w-full"
+      className="relative h-dvh w-[40%] shrink-0 overflow-hidden bg-background landing-fade-in max-lg:h-[34vh] max-lg:w-full"
       aria-label="Featured video"
     >
       <video
         ref={videoRef}
         src={HERO_VIDEO_SRC}
         className={cn(
-          "absolute inset-0 size-full object-cover object-center transition-opacity duration-500 ease-out-quart",
+          "absolute inset-0 size-full object-cover object-center transition-opacity duration-500 ease-out",
           ready ? "opacity-100" : "opacity-0"
         )}
         autoPlay
@@ -75,7 +75,7 @@ export function HeroVideo() {
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-0 bg-background transition-opacity duration-500 ease-out-quart",
+          "pointer-events-none absolute inset-0 bg-background transition-opacity duration-500 ease-out",
           "bg-[radial-gradient(ellipse_at_50%_30%,var(--accent)_0%,transparent_72%)]",
           ready ? "opacity-0" : "opacity-100"
         )}
