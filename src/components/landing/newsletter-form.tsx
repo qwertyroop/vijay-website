@@ -84,7 +84,7 @@ export function NewsletterForm() {
 
       {success ? (
         <p
-          className="formkit-alert formkit-alert-success text-sm font-light text-white/80"
+          className="max-w-sm rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm font-light leading-relaxed text-white/90"
           role="status"
         >
           {KIT_SUCCESS_MESSAGE}
