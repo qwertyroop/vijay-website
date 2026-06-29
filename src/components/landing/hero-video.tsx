@@ -11,27 +11,43 @@ const HERO_VIDEO_SRC = "/assets/hero.mp4";
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const onReady = () => {
-      setReady(true);
-      void video.play().catch(() => {
-        // Autoplay can be blocked until user interaction.
-      });
+    const startPlayback = async () => {
+      video.loop = true;
+      video.muted = false;
+      video.volume = 1;
+
+      try {
+        await video.play();
+        setMuted(false);
+        setReady(true);
+        return;
+      } catch {
+        video.muted = true;
+        setMuted(true);
+
+        try {
+          await video.play();
+          setReady(true);
+        } catch {
+          // Autoplay blocked until user interacts with the page.
+        }
+      }
     };
 
-    video.addEventListener("canplay", onReady, { once: true });
+    video.addEventListener("canplay", startPlayback, { once: true });
 
     if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
-      onReady();
+      void startPlayback();
     }
 
     return () => {
-      video.removeEventListener("canplay", onReady);
+      video.removeEventListener("canplay", startPlayback);
     };
   }, []);
 
@@ -68,10 +84,10 @@ export function HeroVideo() {
           ready ? "opacity-100" : "opacity-0"
         )}
         autoPlay
-        muted={muted}
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
+        muted={muted}
         disablePictureInPicture
         controlsList="nodownload nofullscreen noremoteplayback"
       />

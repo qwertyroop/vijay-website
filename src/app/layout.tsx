@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-
-import { KIT_FORM_UID, KIT_SCRIPT_SRC } from "@/lib/kit";
 
 import "./globals.css";
 
@@ -21,19 +18,8 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://rsms.me" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-        <link rel="preconnect" href="https://parvkasliwal.kit.com" />
-        <link rel="preconnect" href="https://app.kit.com" />
       </head>
-      <body className="font-sans">
-        {children}
-        <Script
-          id="kit-form-script"
-          src={KIT_SCRIPT_SRC}
-          data-uid={KIT_FORM_UID}
-          strategy="afterInteractive"
-          async
-        />
-      </body>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }
