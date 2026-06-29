@@ -39,16 +39,20 @@ export function HeroVideo() {
     const video = videoRef.current;
     if (!video) return;
 
-    const nextMuted = !video.muted;
-    video.muted = nextMuted;
-    setMuted(nextMuted);
+    if (video.muted) {
+      video.muted = false;
+      video.volume = 1;
+      setMuted(false);
 
-    if (!nextMuted) {
       void video.play().catch(() => {
         video.muted = true;
         setMuted(true);
       });
+      return;
     }
+
+    video.muted = true;
+    setMuted(true);
   }
 
   return (
