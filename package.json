@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sync-avatars": "node scripts/sync-collaborator-avatars.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

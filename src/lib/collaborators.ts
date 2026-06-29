@@ -9,5 +9,5 @@ export type Collaborator = {
 export const collaborators = collaboratorsData as Collaborator[];
 
 export function getCollaboratorAvatarUrl(username: string) {
-  return `/api/instagram-avatar/${encodeURIComponent(username)}`;
+  return `/assets/collaborators/${encodeURIComponent(username)}.jpg`;
 }
