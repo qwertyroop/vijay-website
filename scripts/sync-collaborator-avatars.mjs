@@ -33,15 +33,27 @@ async function fetchProfileImageUrl(username) {
     return ogImageMatch[1].replace(/&amp;/g, "&");
   }
 
-  const profilePicMatch = html.match(
-    /"profile_pic_url_hd":"([^"]+)"|"profile_pic_url":"([^"]+)"/
-  );
-
-  if (!profilePicMatch) {
-    throw new Error("Profile image URL not found");
+  const profilePicHdMatch = html.match(/"profile_pic_url_hd":"([^"]+)"/);
+  if (profilePicHdMatch) {
+    return profilePicHdMatch[1].replace(/\\u0026/g, "&");
   }
 
-  return (profilePicMatch[1] ?? profilePicMatch[2]).replace(/\\u0026/g, "&");
+  const profilePicMatch = html.match(/"profile_pic_url":"([^"]+)"/);
+  if (profilePicMatch) {
+    return profilePicMatch[1].replace(/\\u0026/g, "&");
+  }
+
+  const escapedHdMatch = html.match(/profile_pic_url_hd\\":\\"([^\\]+)\\"/);
+  if (escapedHdMatch) {
+    return escapedHdMatch[1].replace(/\\u0026/g, "&");
+  }
+
+  const escapedMatch = html.match(/profile_pic_url\\":\\"([^\\]+)\\"/);
+  if (escapedMatch) {
+    return escapedMatch[1].replace(/\\u0026/g, "&");
+  }
+
+  throw new Error("Profile image URL not found");
 }
 
 async function downloadAvatar(username) {
