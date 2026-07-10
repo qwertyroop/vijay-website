@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 
+import { SmoothScroll } from "@/components/smooth-scroll";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Parv Kasliwal",
-  description:
-    "Documenting my journey towards my dreams — building, learning, and sharing lessons along the way.",
+  title: "The Goated Editor",
+  description: "I'm the editor entrepreneurs vouch for.",
 };
 
 export default function RootLayout({
@@ -19,7 +20,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://rsms.me" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
       </head>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }

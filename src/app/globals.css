@@ -46,6 +46,32 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite
+    alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
 }
 
 :root {
@@ -99,7 +125,11 @@
 
   html,
   body {
-    @apply h-full overflow-hidden bg-background text-foreground;
+    @apply min-h-full bg-background text-foreground;
+  }
+
+  body {
+    @apply overflow-x-hidden overflow-y-auto;
   }
 
   @supports not (font-variation-settings: normal) {
@@ -156,10 +186,28 @@
   .landing-control {
     @apply bg-secondary text-white shadow-none outline-none;
     @apply hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50;
-    @apply active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60;
-    transition-property: background-color, transform, box-shadow;
-    transition-duration: 200ms;
+    @apply disabled:pointer-events-none disabled:opacity-60;
+    transform: translateZ(0);
+    transition-property: background-color, color, transform, box-shadow, opacity;
+    transition-duration: 420ms;
+    transition-timing-function: var(--ease-out-expo);
+  }
+
+  .landing-control:hover {
+    transform: translateY(-2px) scale(1.035);
+  }
+
+  .landing-control:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 140ms;
     transition-timing-function: var(--ease-out-quart);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landing-control:hover,
+    .landing-control:active {
+      transform: none;
+    }
   }
 
   .landing-input {
@@ -186,6 +234,28 @@
 
   .headline-letter-gap {
     margin-right: 0.04em;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+    .video-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .video-grid-cell {
+    aspect-ratio: 9 / 16;
+    width: 100%;
+  }
+
+  .landing-headline {
+    width: 100%;
+    max-width: min(72rem, 100%);
+    font-size: clamp(1.15rem, calc((100vw - 3rem) / 13.5), 4rem);
+  }
+
+  .landing-headline-line {
+    display: block;
+    white-space: nowrap;
   }
 
   .formkit-powered-by-convertkit-container {

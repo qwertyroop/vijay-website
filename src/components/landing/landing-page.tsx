@@ -1,61 +1,95 @@
 import { AnimateIn } from "@/components/landing/animate-in";
-import { HeroVideo } from "@/components/landing/hero-video";
-import { SocialLinks } from "@/components/landing/social-links";
+import { ContactButton } from "@/components/landing/contact-button";
+import { LightRays } from "@/components/landing/light-rays";
+import { VideoGrid } from "@/components/landing/video-grid";
 import { WorkedWith } from "@/components/landing/worked-with";
+import { TextAnimate } from "@/components/ui/text-animate";
 
 export function LandingPage() {
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-background max-lg:flex-col-reverse">
-      <main
-        aria-label="PARV KASLIWAL landing page"
-        className="landing-panel flex min-h-0 min-w-0 flex-[0_0_60%] flex-col overflow-y-auto overscroll-none px-6 py-8 font-sans sm:px-10 lg:px-[clamp(2.5rem,6vw,5rem)] lg:py-[clamp(1.5rem,4vw,4rem)] max-lg:flex-1"
-      >
-        <div className="flex flex-1 flex-col justify-center">
-          <div className="flex w-full max-w-xl flex-col items-start gap-6 text-left text-white lg:gap-8">
-            <AnimateIn delay={0}>
-              <header className="flex flex-col items-start gap-2.5">
-                <img
-                  src="/assets/parvco-logo.png"
-                  alt=""
-                  width={1600}
-                  height={784}
-                  decoding="async"
-                  fetchPriority="high"
-                  className="h-9 w-auto sm:h-10 lg:h-11"
-                />
-                <p className="text-[0.7rem] font-light tracking-[0.28em] text-white uppercase sm:text-xs">
-                  PARV KASLIWAL
-                </p>
-              </header>
-            </AnimateIn>
-
-            <AnimateIn delay={100}>
-              <h1 className="flex max-w-lg flex-col gap-0.5 text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.12] tracking-tight text-white">
-                <span>
-                  Documenting my jour
-                  <span className="headline-letter-gap">n</span>ey
-                </span>
-                <span>towards my dreams</span>
-              </h1>
-            </AnimateIn>
-
-            <AnimateIn delay={200}>
-              <WorkedWith />
-            </AnimateIn>
-          </div>
+    <div className="relative w-full bg-background pb-24">
+      <section className="relative flex min-h-dvh w-full flex-col">
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 z-0 h-dvh w-full"
+          aria-hidden="true"
+        >
+          <LightRays
+            raysOrigin="top-center"
+            raysColor="#F41100"
+            raysSpeed={0.5}
+            lightSpread={1.2}
+            rayLength={1.8}
+            followMouse={true}
+            mouseInfluence={0.08}
+            noiseAmount={0.05}
+            distortion={0}
+            saturation={1.2}
+            fadeDistance={1.2}
+            className="custom-rays"
+          />
         </div>
 
-        <AnimateIn delay={300} className="w-full max-w-xl shrink-0 pt-8">
-          <footer className="flex flex-col items-start gap-4">
-            <SocialLinks />
-            <p className="text-xs font-light text-white/50">
-              &copy; 2026 Parv Kasliwal
-            </p>
-          </footer>
-        </AnimateIn>
-      </main>
+        <main
+          aria-label="Landing page"
+          className="landing-panel relative z-10 flex min-h-0 w-full flex-1 flex-col px-6 pt-16 pb-8 font-sans sm:px-10 sm:pt-20 lg:px-[clamp(2.5rem,6vw,5rem)] lg:pt-[200px] lg:pb-[clamp(1.5rem,4vw,4rem)]"
+        >
+          <div className="flex flex-1 flex-col items-center justify-center">
+            <div className="flex w-full max-w-5xl flex-col items-center gap-6 text-center text-white lg:gap-8">
+              <h1 className="landing-headline mx-auto text-center font-medium leading-[1.12] text-white tracking-[-0.01em]">
+                <TextAnimate
+                  as="span"
+                  by="word"
+                  animation="blurInUp"
+                  once
+                  duration={0.5}
+                  className="landing-headline-line whitespace-nowrap!"
+                >
+                  I'm The Editor
+                </TextAnimate>
+                <TextAnimate
+                  as="span"
+                  by="word"
+                  animation="blurInUp"
+                  once
+                  delay={0.2}
+                  duration={0.5}
+                  className="landing-headline-line whitespace-nowrap!"
+                >
+                  Entrepreneurs Vouch For
+                </TextAnimate>
+              </h1>
 
-      <HeroVideo />
+              <AnimateIn delay={100}>
+                <WorkedWith />
+              </AnimateIn>
+            </div>
+          </div>
+        </main>
+
+        <div className="relative z-10 w-full shrink-0">
+          <VideoGrid />
+        </div>
+      </section>
+
+      <footer className="flex w-full justify-center px-6 py-8">
+        <p className="text-xs font-light text-white/50">
+          Website built by{" "}
+          <a
+            href="https://www.instagram.com/vetcha.roopesh?igsh=bzV4OGRjcTlkdTFp"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white/70 underline-offset-2 transition-colors hover:text-white hover:underline"
+          >
+            Roopesh Vetcha
+          </a>
+        </p>
+      </footer>
+
+      <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center">
+        <div className="pointer-events-auto">
+          <ContactButton />
+        </div>
+      </div>
     </div>
   );
 }
